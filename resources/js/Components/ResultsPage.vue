@@ -18,6 +18,8 @@
                 {{ section.title }} <span class="text-base font-normal text-matope-brown">({{ section.results.total }})</span>
             </h2>
 
+            <paginator :paginator="section.results" class="pt-5"></paginator>
+
             <div :class="section.gridClass" class="card-grid py-6">
                 <template v-if="section.title === 'Kin'">
                     <kin v-for="singleKin in kin.data" :key="singleKin.id" :kin="singleKin" :showImages="showImages"></kin>
@@ -30,7 +32,7 @@
                 </template>
             </div>
 
-            <paginator v-if="section.results.last_page > 1" :paginator="section.results" class="pb-5"></paginator>
+            <paginator :paginator="section.results" class="pb-5"></paginator>
         </section>
     </layout>
 </template>

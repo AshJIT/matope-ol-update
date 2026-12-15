@@ -70,30 +70,27 @@ class SearchController extends Controller
         }
 
         $pattern = '%' . $term . '%';
-        $matchesName = fn ($query) => $query->whereLike('name', $pattern);
+
+        $matchingNames = fn ($query) => $query
+            ->whereLike('name', $pattern)
+            ->orderByRaw(
+                'CASE WHEN name = ? THEN 0 WHEN name LIKE ? THEN 1 WHEN name LIKE ? THEN 2 ELSE 3 END',
+                [$term, $term . '%', '% ' . $term . '%']
+            )
+            ->orderBy('name');
 
         $kin = Kin::with(['gaian', 'colourist', 'gender', 'species'])
-            ->where(fn ($query) => $query->whereLike('name', $pattern)
-                ->orWhereHas('gaian', $matchesName)
-                ->orWhereHas('colourist', $matchesName)
-                ->orWhereHas('species', $matchesName))
-            ->orderBy('name')
+            ->tap($matchingNames)
             ->paginate(20, ['*'], 'kin_page')
             ->withQueryString();
 
         $familiars = Familiar::with(['gaian', 'colourist', 'species', 'kin'])
-            ->where(fn ($query) => $query->whereLike('name', $pattern)
-                ->orWhereHas('gaian', $matchesName)
-                ->orWhereHas('colourist', $matchesName)
-                ->orWhereHas('species', $matchesName)
-                ->orWhereHas('kin', $matchesName))
-            ->orderBy('name')
+            ->tap($matchingNames)
             ->paginate(20, ['*'], 'familiar_page')
             ->withQueryString();
 
         $owners = Gaian::withCount('kin', 'familiar')
-            ->whereLike('name', $pattern)
-            ->orderBy('name')
+            ->tap($matchingNames)
             ->paginate(15, ['*'], 'owner_page')
             ->withQueryString();
 

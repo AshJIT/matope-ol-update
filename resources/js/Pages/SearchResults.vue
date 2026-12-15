@@ -1,6 +1,6 @@
 <template>
     <Head :title="'Search: ' + term" />
-    <results-page :title="'Results for “' + term + '”'" :empty-message="'No kin, familiars or owners match “' + term + '”.'" :kin="kin" :familiars="familiars" :owners="owners"></results-page>
+    <results-page :title="'Results for “' + term + '”'" :empty-message="'No match found “' + term + '”.'" :kin="kin" :familiars="familiars" :owners="owners" tabbed></results-page>
 </template>
 
 <script>
