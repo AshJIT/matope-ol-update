@@ -13,37 +13,13 @@
 
         <tabs :items="tabs" v-model="active"></tabs>
 
-        <div class="border border-matope-lightbrown rounded-b-md rounded-r-md shadow-md px-10 py-2">
-            <div v-if="active === 'Kin'">
-                <div class="hidden font-bold bg-matope-lightbrown rounded-md px-5 border-b border-gray-300 py-2 md:grid md:grid-cols-6 md:gap-4 -mb-5" v-if="kin.data.length > 0">
-                    <div class="col-span-2" v-show="showImages">Image</div>
-                    <div>Name</div>
-                    <div>Owner</div>
-                    <div>Colorist</div>
-                    <div>Birthdate</div>
-                </div>
-                
-                <div>
-                    <div v-for="singleKin in kin.data" :key="singleKin.id" class="rounded-md shadow-sm px-5 my-5 grid grid-cols-1 md:grid-cols-6 gap-4">
-                        <kin :showImages="showImages" :kin="singleKin"></kin>
-                    </div>
-                </div>
+        <div class="border border-matope-lightbrown rounded-b-md rounded-r-md shadow-md px-4 sm:px-6">
+            <div v-if="active === 'Kin'" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 py-6">
+                <kin v-for="singleKin in kin.data" :key="singleKin.id" :kin="singleKin" :showImages="showImages"></kin>
             </div>
 
-            <div v-else>
-                <div class="hidden font-bold bg-matope-lightbrown rounded-md px-5 border-b border-gray-300 py-2 md:grid md:grid-cols-6 md:gap-4 -mb-5" v-if="familiars.data.length > 0">
-                    <div class="col-span-2" v-show="showImages">Image</div>
-                    <div>Name</div>
-                    <div>Species</div>
-                    <div>Owner</div>
-                    <div>Colorist</div>
-                </div>
-
-                <div>
-                    <div v-for="familiar in familiars.data" :key="familiar.id" class="rounded-md shadow-sm px-5 my-5 grid grid-cols-1 md:grid-cols-6 gap-4">
-                        <familiar :familiar="familiar" :showImages="showImages"></familiar>
-                    </div>
-                </div>
+            <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 py-6">
+                <familiar v-for="familiar in familiars.data" :key="familiar.id" :familiar="familiar" :showImages="showImages"></familiar>
             </div>
         </div>
 
