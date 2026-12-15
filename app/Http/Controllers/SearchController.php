@@ -17,6 +17,7 @@ class SearchController extends Controller
         return inertia('Home', [
             'kin' => Kin::with(['gaian', 'colourist', 'gender', 'species'])->latest()->latest('id')->limit(12)->get(),
             'familiars' => Familiar::with(['gaian', 'colourist', 'species', 'kin'])->latest()->latest('id')->limit(20)->get(),
+            'owners' => Gaian::withCount('kin', 'familiar')->latest('id')->limit(4)->get(),
         ]);
     }
 
