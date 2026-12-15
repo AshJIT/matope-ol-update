@@ -18,9 +18,12 @@ use Inertia\Inertia;
 Route::get('/kin/view/{slug}', 'App\Http\Controllers\KinController@show');
 Route::get('/owner/{slug}', 'App\Http\Controllers\OwnerController@index');
 Route::get('/colorist/{slug}', 'App\Http\Controllers\ColoristController@index');
-Route::get('/familiars', 'App\Http\Controllers\FamiliarController@index');
+Route::get('/familiars', 'App\Http\Controllers\SearchController@familiars');
+Route::get('/owners', 'App\Http\Controllers\SearchController@owners');
+Route::get('/search', 'App\Http\Controllers\SearchController@search');
 Route::get('/familiar/view/{slug}', 'App\Http\Controllers\FamiliarController@show');
-Route::get('/', 'App\Http\Controllers\SearchController@index');
+Route::get('/', 'App\Http\Controllers\SearchController@home');
+Route::get('/kin', 'App\Http\Controllers\SearchController@kin');
 
 Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
     return Inertia::render('Dashboard');
@@ -38,7 +41,6 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function() {
     Route::get('admin/familiar/edit/{id}', 'App\Http\Controllers\FamiliarController@edit')->name('admin.familiar.edit');
     Route::put('admin/familiar/update/{familiar}', 'App\Http\Controllers\FamiliarController@update')->name('admin.familiar.update');
 
-    Route::get('admin/kin/list', 'App\Http\Controllers\KinController@list')->name('admin.kin.list');
     Route::post('admin/kin/store', 'App\Http\Controllers\KinController@store')->name('admin.kin.store');
     Route::post('admin/kin/store-breeding', 'App\Http\Controllers\KinController@storeBreeding')->name('admin.kin.store-breeding');
     Route::put('admin/kin/update/{kin}', 'App\Http\Controllers\KinController@update')->name('admin.kin.update');

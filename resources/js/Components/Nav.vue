@@ -9,7 +9,11 @@
     </Link>
   </div>
 
-  <div class="w-full md:w-1/3">
+  <div class="flex w-full md:w-auto justify-center gap-8 py-3 md:py-0 md:ml-auto lg:ml-0 lg:mr-auto">
+    <Link v-for="section in sections" :key="section.href" :href="section.href" :aria-current="isActive(section) ? 'page' : null" :class="isActive(section) ? 'border-matope-tan text-white' : 'border-transparent text-matope-lighttan hover:text-white hover:border-matope-lighttan/50'" class="border-b-2 pb-1 text-lg font-semibold transition-colors">{{ section.title }}</Link>
+  </div>
+
+  <div class="w-full lg:w-1/3 md:pt-3 lg:pt-0">
     <search @input="search"></search>
   </div>
 </nav>
@@ -22,26 +26,21 @@
     components: { Search },
     data: function() {
       return {
-        searchBy: 1,
+        sections: [
+          { title: "Kindex", href: "/kin", prefix: "/kin" },
+          { title: "Petdex", href: "/familiars", prefix: "/familiar" },
+          { title: "Owners", href: "/owners", prefix: "/owner" },
+        ],
       }
     },
     methods: {
-      search: function(searchString) {
-        let searchTerms = {
-          page: 1,
-        };
-
-        if (searchString) {
-          this.searchBy == 1 ? searchTerms["filter[name]"] = searchString : searchTerms["filter[owner.name]"] = searchString;
-        }
-
-        this.$inertia.visit('/', {
-          method: 'get',
-          data: searchTerms,
-          replace: false,
-          preserveState: true,
-          preserveScroll: true,
-        })
+      isActive: function(section) {
+        return this.$page.url.startsWith(section.prefix);
+      },
+      search: function(searchTerm) {
+        this.$inertia.visit(searchTerm ? '/search' : '/', {
+          data: searchTerm ? { q: searchTerm } : {},
+        });
       }
     }
   }

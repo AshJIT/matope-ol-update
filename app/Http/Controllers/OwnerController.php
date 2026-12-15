@@ -29,14 +29,14 @@ class OwnerController extends Controller
             ->select('kin.*', 'species.name as species_name')
             ->allowedFilters('name', 'colourist.name', 'gaian.name')
             ->allowedSorts('kin.name', 'kin.birthdate', 'colourist.name', 'gender.name', 'owner.name', 'species.name')
-            ->paginate(15, ['*'], 'kin_page', null)
+            ->paginate(20, ['*'], 'kin_page', null)
             ->withQueryString();
 
         $familiars = QueryBuilder::for(Familiar::class)
             ->whereHas('gaian', function ($query) use ($slug) {
                 $query->where('slug', $slug);
-            })->with(['gaian', 'colourist', 'species'])
-            ->paginate(15, ['*'], 'familiar_page', null)
+            })->with(['gaian', 'colourist', 'species', 'kin'])
+            ->paginate(20, ['*'], 'familiar_page', null)
             ->withQueryString();
 
         $owner = Gaian::where('slug', $slug)->first();

@@ -1,24 +1,20 @@
 <template>
-    <nav v-if="paginator!==undefined" aria-label="{{ __('Pagination Navigation') }}" class="flex items-center justify-between" role="navigation">
-        <div class="flex justify-between flex-1 sm:hidden">
-            <span v-if="onFirstPage" class="invisible">First page</span>
+    <nav v-if="paginator && paginator.last_page > 1" aria-label="Pagination" class="flex items-center justify-between">
+        <div class="flex flex-1 items-center justify-between gap-3 lg:hidden">
+            <Link v-if="!onFirstPage" preserve-state :href="previousPageUrl" :class="mobileButtonClass" rel="prev">‹ Prev</Link>
+            <span v-else :class="mobileButtonClass" class="pointer-events-none opacity-40" aria-disabled="true">‹ Prev</span>
 
-            <Link preserve-state v-else :href="previousPageUrl" class="relative inline-flex items-center px-4 py-2 text-sm font-medium bg-matope-lightbrown border border-matope-lightbrownalt leading-5 rounded-md text-matope-brown hover:text-matope-darkbrown focus:outline-hidden focus:ring-3 ring-gray-300 focus:border-blue-300 active:bg-gray-100 active transition ease-in-out duration-150">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                    <path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"/>
-                </svg>
-            </Link>
+            <span class="flex items-center gap-2 text-sm text-matope-brown">
+                Page
+                <input :key="paginator.current_page" type="number" inputmode="numeric" enterkeyhint="go" min="1" :max="paginator.last_page" :value="paginator.current_page" @change="jumpTo($event.target.value)" @focus="$event.target.select()" aria-label="Go to page" class="w-16 rounded-md border-matope-lightbrownalt bg-white px-1 py-1 text-center text-sm font-bold text-matope-darkbrown focus:border-matope-darktan focus:ring-matope-darktan">
+                of {{ paginator.last_page.toLocaleString() }}
+            </span>
 
-            <Link preserve-state v-if="hasMorePages" :href="nextPageUrl" class="relative inline-flex items-center px-4 py-2 ml-3 text-sm font-medium bg-matope-lightbrown border border-matope-lightbrownalt leading-5 rounded-md text-matope-brown hover:text-matope-darkbrown focus:outline-hidden focus:ring-3 ring-gray-300 focus:border-blue-300 active:bg-gray-100 active transition ease-in-out duration-150">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                    <path clip-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" fill-rule="evenodd"/>
-                </svg>
-            </Link>
-            
-            <span v-else class="invisible">Last page</span>
+            <Link v-if="hasMorePages" preserve-state :href="nextPageUrl" :class="mobileButtonClass" rel="next">Next ›</Link>
+            <span v-else :class="mobileButtonClass" class="pointer-events-none opacity-40" aria-disabled="true">Next ›</span>
         </div>
 
-        <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+        <div class="hidden lg:flex lg:flex-1 lg:items-center lg:justify-between">
             <div>
                 <p class="text-sm text-gray-700 leading-5">
                     Showing <span class="font-medium" v-text="firstItem"></span> to <span class="font-medium" v-text="lastItem"></span> of <span class="font-medium" v-text="total"></span> results
@@ -75,7 +71,25 @@ export default {
         }
     },
 
+    data() {
+        return {
+            mobileButtonClass: "inline-flex items-center rounded-full border border-matope-lightbrownalt bg-matope-lightbrown px-4 py-2 text-sm font-semibold text-matope-darkbrown hover:bg-matope-tan transition-colors",
+        }
+    },
+
     methods: {
+        jumpTo(requestedPage) {
+            const page = Math.min(Math.max(parseInt(requestedPage) || 1, 1), this.paginator.last_page);
+            if (page === this.paginator.current_page) {
+                return;
+            }
+
+            const url = new URL(this.paginator.first_page_url, window.location.origin);
+            const pageParameter = [...url.searchParams.keys()].find(key => key === "page" || key.endsWith("_page")) ?? "page";
+            url.searchParams.set(pageParameter, page);
+            this.$inertia.visit(url.toString(), { preserveState: true });
+        },
+
         isFirstOrLastOrDots(label) {
             return label.includes('Next') || label.includes('Previous') || label.includes('...')
         },

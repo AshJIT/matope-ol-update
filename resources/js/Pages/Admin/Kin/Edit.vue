@@ -1,4 +1,5 @@
 <template>
+    <Head title="Edit Kin" />
     <app-layout>
         <template #header>
             <h2 class="font-semibold text-xl text-white leading-tight">

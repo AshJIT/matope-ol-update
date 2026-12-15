@@ -15,16 +15,9 @@ use App\Models\Gaian;
 
 class FamiliarController extends Controller
 {
-    public function index()
-    {
-        return inertia('FamiliarList', [
-            'familiars' => Familiar::with(['gaian', 'species', 'colourist', 'kin'])->paginate()
-        ]);
-    }
-
     public function show($slug)
     {
-        $familiar = Familiar::where('slug', $slug)->with(['gaian', 'kin', 'colourist', 'species'])->first();
+        $familiar = Familiar::where('slug', $slug)->with(['gaian', 'kin', 'colourist', 'species'])->firstOrFail();
 
         return inertia('Familiar', [
             'familiar' => $familiar,

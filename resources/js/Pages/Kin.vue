@@ -1,152 +1,93 @@
 <template>
-    <layout>
-        <h1 class="text-2xl font-bold py-5">{{ kin.name }}</h1>
-        <div class="flex lg:w-2/3 flex-col lg:flex-row mb-10">
-            <div class="flex-1">
-                <img :src="kin.current_image_url" alt="kin image">
+    <Head :title="kin.name" />
+    <profile :name="kin.name" :image="kin.current_image_url" :edit-url="'/admin/kin/edit/' + kin.id">
+        <template #title>
+            <h1 class="flex w-full flex-col items-center gap-1 text-center text-3xl font-bold text-matope-darkbrown md:w-auto md:flex-row md:gap-2 md:text-left">
+                {{ kin.name }}
+                <gender-badge :gender="kin.gender"></gender-badge>
+            </h1>
+        </template>
+
+        <template #details>
+            <profile-detail label="Owner">
+                <Link v-if="kin.gaian" :href="'/owner/' + kin.gaian.slug" class="text-matope-darktan underline decoration-matope-tan decoration-2 underline-offset-4 hover:text-matope-darkertan hover:decoration-matope-darktan">{{ kin.gaian.name }}</Link>
+                <span v-else class="font-normal italic text-matope-brown">Unknown</span>
+            </profile-detail>
+            <profile-detail label="Born">{{ kin.birthdate ? displayBirthdate(kin.birthdate) : "Unknown" }}</profile-detail>
+            <profile-detail label="Gender">{{ kin.gender?.name ?? "Unknown" }}</profile-detail>
+            <profile-detail label="Species">{{ kin.species?.name ?? "Unknown" }}</profile-detail>
+            <profile-detail label="Colorist">
+                <Link v-if="kin.colourist" :href="'/colorist/' + kin.colourist.slug" class="text-matope-darktan underline decoration-matope-tan decoration-2 underline-offset-4 hover:text-matope-darkertan hover:decoration-matope-darktan">{{ kin.colourist.name }}</Link>
+                <span v-else class="font-normal italic text-matope-brown">None</span>
+            </profile-detail>
+            <profile-detail label="Parents" class="md:col-span-full">
+                <Link v-if="kin.mother" :href="'/kin/view/' + kin.mother.slug" class="text-matope-darktan underline decoration-matope-tan decoration-2 underline-offset-4 hover:text-matope-darkertan hover:decoration-matope-darktan">{{ kin.mother.name }}</Link>
+                <span v-else class="font-normal italic text-matope-brown">Unknown</span>
+                <span class="px-2 text-matope-brown">×</span>
+                <Link v-if="kin.father" :href="'/kin/view/' + kin.father.slug" class="text-matope-darktan underline decoration-matope-tan decoration-2 underline-offset-4 hover:text-matope-darkertan hover:decoration-matope-darktan">{{ kin.father.name }}</Link>
+                <span v-else class="font-normal italic text-matope-brown">Unknown</span>
+            </profile-detail>
+        </template>
+
+        <template #actions>
+            <div class="flex flex-wrap gap-3">
+                <copy-button label="Copy uncert link" :value="kin.current_image_url"></copy-button>
+                <copy-button label="Copy cert link" :value="certLink"></copy-button>
             </div>
-            <div class="flex-1">
-                <ul>
-                    <li><strong>Owner: </strong> <Link class="text-matope-darktan hover:text-matope-brown" :href="'/owner/' + kin.gaian.slug">{{ kin.gaian.name }}</Link></li>
-                    <li><strong>Birthdate: </strong> {{ displayBirthdate(kin.birthdate) }}</li>
-                    <li><strong>Gender: </strong> {{ kin.gender.name }}</li>
-                    <li><strong>Species:</strong> {{ kin.species.name }}</li>
-                    <li><strong>Colourist: </strong> <Link class="text-matope-darktan hover:text-matope-brown" :href="'/colorist/' + kin.colourist.slug" v-if="kin.colourist">{{ kin.colourist.name }}</Link> <span v-else>None</span></li>
-                    <li><strong>Mother: </strong> <Link class="text-matope-darktan hover:text-matope-brown" :href="'/kin/view/' + kin.mother.slug" v-if="kin.mother">{{ kin.mother.name }}</Link> <span v-else>None</span></li>
-                    <li><strong>Father: </strong> <Link class="text-matope-darktan hover:text-matope-brown" :href="'/kin/view/' + kin.father.slug" v-if="kin.father">{{ kin.father.name }}</Link> <span v-else>None</span></li>
-                </ul>
+            <p class="mt-2 text-xs text-matope-brown">Cert links may not work for older kin.</p>
+        </template>
 
-                <ul class="mt-5">
-                    <li>
-                        <label class="block font-bold" for="uncert">Uncert Link:</label>
-                        <span class="inline-block bg-violet-400 text-white px-2 float-right" v-if="copy.uncert">Copied!</span>
-                        <input class="border-gray-300 rounded-md mt-1 block w-full" type="text" name="uncert" :value="kin.current_image_url" @click="copyURL">
-                    </li>
-                    <li class="mt-5">
-                        <label class="block font-bold" for="cert">Cert Link:</label>
-                        <span class="block text-xs">Cert links may not work for older kin.</span>
-                        <span class="inline-block bg-violet-400 text-white px-2 float-right" v-if="copy.cert">Copied!</span>
-                        <input class="border-gray-300 rounded-md mt-1 block w-full" name="cert" type="text" :value="certLink" @click="copyURL">
-                    </li>
-                </ul>
-            </div>
-        </div>
+        <section v-if="children.length > 0" class="py-5">
+            <h2 class="text-3xl font-bold text-matope-darkbrown pb-3 border-b border-matope-lightbrownalt">
+                Children <span class="text-base font-normal text-matope-brown">({{ children.length }})</span>
+            </h2>
 
-        <div class="w-full flex justify-end p-5 mt-5" v-if="$page.props.auth.user">
-            <div class="">
-                <Link :href="'/admin/kin/edit/' + kin.id" target="_blank" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 active:bg-gray-900 focus:outline-hidden focus:border-gray-900 focus:shadow-outline-gray disabled:opacity-25 transition">Edit Kin</Link>
-            </div>
-        </div>
-
-        <tabs :items="tabs" v-model="active" v-if="tabs.length > 0"></tabs>
-
-        <div class="border border-matope-lightbrown rounded-b-md rounded-r-md shadow-md px-10 py-2 mb-10" v-if="tabs.length > 0">
-            <div class="mt-5" v-if="active === 'Children'">
-                <div class="shadow-sm rounded-md p-5 my-5" v-for="(breeding, index) in groupBy(children, 'birthdate')" :key="index">
-                    <p class="my-2">
-                        <Link v-if="breeding[0].mother" class="py-5 text-matope-darktan hover:text-matope-brown" :href="'/kin/view/' + breeding[0].mother.slug">{{ breeding[0].mother.name }}</Link> <span v-else>???</span>
-                        <span> x </span>
-                        <Link v-if="breeding[0].father" class="py-5 text-matope-darktan hover:text-matope-brown" :href="'/kin/view/' + breeding[0].father.slug">{{ breeding[0].father.name }}</Link> <span v-else>???</span>
-                    </p>
-
-                    <div class="flex flex-wrap">
-                        <div v-for="child in breeding" :key="child.id" class="flex justify-center items-end">
-                            <Link :href="'/kin/view/' + child.slug" class="flex flex-col justify-between items-center">
-                                <img :src="child.current_image_url" :alt="child.name">
-                                <span class="py-5 text-matope-darktan hover:text-matope-brown">{{ child.name }}</span>
-                            </Link>
-                        </div>
-                    </div>
+            <div v-for="(litter, birthdate) in litters" :key="birthdate" class="pt-6">
+                <p class="font-semibold text-matope-darkbrown">
+                    {{ litter[0].mother?.name ?? "Unknown" }} <span class="px-1 text-matope-brown">×</span> {{ litter[0].father?.name ?? "Unknown" }}
+                    <span v-if="litter[0].birthdate" class="font-normal text-matope-brown">· Born {{ displayBirthdate(litter[0].birthdate) }}</span>
+                </p>
+                <div class="card-grid pt-4">
+                    <kin-card v-for="child in litter" :key="child.id" :kin="child" :showImages="true"></kin-card>
                 </div>
             </div>
+        </section>
 
-            <div class="mt-5" v-if="active === 'Familiars'">
-                <div class="flex flex-wrap">
-                    <div v-for="pet in familiars" :key="pet.id" class="flex justify-center items-end m-5 p-5 shadow-sm rounded-md">
-                        <Link :href="'/familiar/view/' + pet.slug" class="flex flex-col justify-between items-center">
-                            <img :src="pet.current_image_url" :alt="pet.name">
-                            <span class="py-5 text-matope-darktan hover:text-matope-brown">{{ pet.name }}</span>
-                        </Link>
-                    </div>
-                </div>
+        <section v-if="familiars.length > 0" class="py-5">
+            <h2 class="text-3xl font-bold text-matope-darkbrown pb-3 border-b border-matope-lightbrownalt">
+                Familiars <span class="text-base font-normal text-matope-brown">({{ familiars.length }})</span>
+            </h2>
+            <div class="card-grid 2xl:grid-cols-5 py-6">
+                <familiar v-for="pet in familiars" :key="pet.id" :familiar="pet" :showImages="true"></familiar>
             </div>
-        </div>
-    </layout>
+        </section>
+    </profile>
 </template>
 
 <script>
-    import Layout from "@/Components/Layout";
-    import Tabs from "@/Components/Tabs";
+    import Profile from "@/Components/Profile";
+    import ProfileDetail from "@/Components/ProfileDetail";
+    import KinCard from "@/Components/Kin";
+    import Familiar from "@/Components/Familiar";
+    import GenderBadge from "@/Components/GenderBadge";
+    import CopyButton from "@/Components/CopyButton";
     import birthdate from "../Mixins/birthdate";
 
     export default {
         props: {
             kin: Object,
-            children: Object,
-            familiars: Object,
+            children: Array,
+            familiars: Array,
         },
-        components: { Layout, Tabs },
+        components: { Profile, ProfileDetail, KinCard, Familiar, GenderBadge, CopyButton },
         mixins: [ birthdate ],
-        
-        data: function() {
-            return {
-                copy: {
-                    uncert: false,
-                    cert: false,
-                },
-                tabs: [],
-                active: null,
-            }
-        },
-
         computed: {
             certLink: function() {
                 return this.kin.current_image_url.replace('_uncert.png', '.gif');
-            }
-        },
-
-        mounted() {
-            this.generateTabs();
-        },
-
-        methods: {
-            groupBy: function(items, key) {
-                const result = {};
-
-                items.forEach(item => {
-                    if (!result[item[key]]){
-                        result[item[key]] = [];
-                    }
-                    result[item[key]].push(item);
-                });
-
-                return result;
             },
-
-            copyURL(evnt) {
-                var Url = evnt.target;
-                Url.select();
-                document.execCommand("copy");
-
-                this.copy[evnt.target.name] = true;
-                setTimeout(() => {
-                    this.copy[evnt.target.name] = false;
-                }, 1000);
+            litters: function() {
+                return Object.groupBy(this.children, child => child.birthdate ?? "unknown");
             },
-
-            generateTabs: function() {
-                if (this.children.length > 0) {
-                    this.tabs.push("Children");
-                }
-
-                if (this.familiars.length > 0) {
-                    this.tabs.push("Familiars");
-                }
-
-                if (this.tabs.length > 0) {
-                    this.active = this.tabs[0];
-                }
-            }
-        }
+        },
     }
 </script>

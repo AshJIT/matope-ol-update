@@ -1,67 +1,47 @@
 <template>
-    <layout>
-        <h1 class="text-2xl font-bold py-5">{{ familiar.name }}</h1>
-        <div class="flex lg:w-2/3 flex-col lg:flex-row">
-            <div class="flex-1">
-                <img :src="familiar.current_image_url" alt="familiar image">
-            </div>
-            <div class="flex-1 mb-10">
-                <ul>
-                    <li><strong>Kin:</strong> <Link v-if="familiar.kin" class="text-matope-darktan hover:text-matope-brown" :href="'/kin/view/' + familiar.kin.slug">{{ familiar.kin.name }}</Link>  <span v-else>None</span></li>
-                    <li><strong>Owner: </strong> <Link class="text-matope-darktan hover:text-matope-brown" :href="'/owner/' + familiar.gaian.slug">{{ familiar.gaian.name }}</Link></li>
-                    <li><strong>Species:</strong> {{ familiar.species.name }}</li>
-                    <li><strong>Colourist: </strong> <Link class="text-matope-darktan hover:text-matope-brown" :href="'/colorist/' + familiar.colourist.slug" v-if="familiar.colourist">{{ familiar.colourist.name }}</Link> <span v-else>None</span></li>
-                </ul>
+    <Head :title="familiar.name" />
+    <profile :name="familiar.name" :image="familiar.current_image_url" :edit-url="'/admin/familiar/edit/' + familiar.id">
+        <template #title>
+            <h1 class="w-full text-center text-3xl font-bold text-matope-darkbrown md:w-auto md:text-left">{{ familiar.name }}</h1>
+        </template>
 
-                <ul class="mt-5">
-                    <li>
-                        <label class="block font-bold" for="uncert">Uncert Link:</label>
-                        <span class="inline-block bg-violet-400 text-white px-2 float-right" v-if="copy.uncert">Copied!</span>
-                        <input class="border-gray-300 rounded-md mt-1 block w-full" type="text" name="uncert" :value="familiar.current_image_url" @click="copyURL">
-                    </li>
-                    <li class="mt-5">
-                        <label class="block font-bold" for="cert">Cert Link:</label>
-                        <span class="inline-block bg-violet-400 text-white px-2 float-right" v-if="copy.cert">Copied!</span>
-                        <input class="border-gray-300 rounded-md mt-1 block w-full" name="cert" type="text" :value="familiar.cert_url" @click="copyURL">
-                    </li>
-                </ul>
+        <template #caption v-if="familiar.species">
+            <span class="text-lg italic text-matope-brown">{{ familiar.species.name }}</span>
+        </template>
+
+        <template #details>
+            <profile-detail label="Kin">
+                <Link v-if="familiar.kin" :href="'/kin/view/' + familiar.kin.slug" class="text-matope-darktan underline decoration-matope-tan decoration-2 underline-offset-4 hover:text-matope-darkertan hover:decoration-matope-darktan">{{ familiar.kin.name }}</Link>
+                <span v-else class="font-normal italic text-matope-brown">None</span>
+            </profile-detail>
+            <profile-detail label="Owner">
+                <Link v-if="familiar.gaian" :href="'/owner/' + familiar.gaian.slug" class="text-matope-darktan underline decoration-matope-tan decoration-2 underline-offset-4 hover:text-matope-darkertan hover:decoration-matope-darktan">{{ familiar.gaian.name }}</Link>
+                <span v-else class="font-normal italic text-matope-brown">Unknown</span>
+            </profile-detail>
+            <profile-detail label="Colorist">
+                <Link v-if="familiar.colourist" :href="'/colorist/' + familiar.colourist.slug" class="text-matope-darktan underline decoration-matope-tan decoration-2 underline-offset-4 hover:text-matope-darkertan hover:decoration-matope-darktan">{{ familiar.colourist.name }}</Link>
+                <span v-else class="font-normal italic text-matope-brown">None</span>
+            </profile-detail>
+        </template>
+
+        <template #actions>
+            <div class="flex flex-wrap gap-3">
+                <copy-button label="Copy uncert link" :value="familiar.current_image_url"></copy-button>
+                <copy-button v-if="familiar.cert_url" label="Copy cert link" :value="familiar.cert_url"></copy-button>
             </div>
-        </div>
-        <div class="w-full flex justify-end p-5 mt-5" v-if="$page.props.auth.user">
-            <div class="">
-                <Link :href="'/admin/familiar/edit/' + familiar.id" target="_blank" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 active:bg-gray-900 focus:outline-hidden focus:border-gray-900 focus:shadow-outline-gray disabled:opacity-25 transition">Edit Familiar</Link>
-            </div>
-        </div>
-    </layout>
+        </template>
+    </profile>
 </template>
 
 <script>
-    import Layout from "@/Components/Layout";
+    import Profile from "@/Components/Profile";
+    import ProfileDetail from "@/Components/ProfileDetail";
+    import CopyButton from "@/Components/CopyButton";
 
     export default {
         props: {
             familiar: Object,
         },
-        components: { Layout },
-        data: function() {
-            return {
-                copy: {
-                    uncert: false,
-                    cert: false,
-                }
-            }
-        },
-        methods: {
-            copyURL(evnt) {
-                var Url = evnt.target;
-                Url.select();
-                document.execCommand("copy");
-
-                this.copy[evnt.target.name] = true;
-                setTimeout(() => {
-                    this.copy[evnt.target.name] = false;
-                }, 1000);
-            },
-        }
+        components: { Profile, ProfileDetail, CopyButton },
     }
 </script>

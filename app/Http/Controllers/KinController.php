@@ -19,12 +19,15 @@ class KinController extends Controller
 {
     public function show($slug)
     {
-        $kin = Kin::where('slug', $slug)->with(['gaian', 'colourist', 'gender', 'mother', 'father', 'species'])->first();
+        $kin = Kin::where('slug', $slug)->with(['gaian', 'colourist', 'gender', 'mother', 'father', 'species'])->firstOrFail();
 
         return inertia('Kin', [
             'kin' => $kin,
-            'children' => Kin::with(['mother', 'father'])->where('father_id', $kin->id)->orWhere('mother_id', $kin->id)->get(),
-            'familiars' => Familiar::where('kin_id', $kin->id)->get()
+            'children' => Kin::with(['gaian', 'colourist', 'gender', 'mother', 'father'])
+                ->where(fn ($query) => $query->where('father_id', $kin->id)->orWhere('mother_id', $kin->id))
+                ->orderBy('birthdate')
+                ->get(),
+            'familiars' => Familiar::with(['gaian', 'colourist', 'species', 'kin'])->where('kin_id', $kin->id)->get()
         ]);
     }
 

@@ -1,4 +1,5 @@
 <template>
+    <Head title="Profile" />
     <app-layout>
         <template #header>
             <h2 class="font-semibold text-xl text-white leading-tight">
