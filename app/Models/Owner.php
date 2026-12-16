@@ -8,7 +8,7 @@ use Cviebrock\EloquentSluggable\Sluggable;
 
 use App\Models\Kin;
 
-class Gaian extends Model
+class Owner extends Model
 {
     use HasFactory;
     use Sluggable;

@@ -15,7 +15,7 @@
                 <span v-else class="font-normal italic text-matope-brown">None</span>
             </profile-detail>
             <profile-detail label="Owner">
-                <Link v-if="familiar.gaian" :href="'/owner/' + familiar.gaian.slug" class="text-matope-darktan underline decoration-matope-tan decoration-2 underline-offset-4 hover:text-matope-darkertan hover:decoration-matope-darktan">{{ familiar.gaian.name }}</Link>
+                <Link v-if="familiar.owner" :href="'/owner/' + familiar.owner.slug" class="text-matope-darktan underline decoration-matope-tan decoration-2 underline-offset-4 hover:text-matope-darkertan hover:decoration-matope-darktan">{{ familiar.owner.name }}</Link>
                 <span v-else class="font-normal italic text-matope-brown">Unknown</span>
             </profile-detail>
             <profile-detail label="Colorist">

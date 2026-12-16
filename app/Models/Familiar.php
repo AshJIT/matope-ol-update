@@ -47,12 +47,12 @@ class Familiar extends Model
         return $this->belongsTo(Kin::class, 'kin_id');
     }
 
-    public function gaian() {
-        return $this->belongsTo(Gaian::class, 'owner_id');
+    public function owner() {
+        return $this->belongsTo(Owner::class, 'owner_id');
     }
 
     public function colourist() {
-        return $this->belongsTo(Gaian::class, 'colourist_id');
+        return $this->belongsTo(Owner::class, 'colourist_id');
     }
 
     public function species() {

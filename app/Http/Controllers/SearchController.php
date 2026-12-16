@@ -5,54 +5,44 @@ namespace App\Http\Controllers;
 use Inertia\Inertia;
 use Illuminate\Http\Request;
 use Spatie\QueryBuilder\QueryBuilder;
-use Spatie\QueryBuilder\AllowedFilter;
+use App\Http\Controllers\Concerns\FiltersListings;
 use App\Models\Kin;
 use App\Models\Familiar;
-use App\Models\Gaian;
+use App\Models\Owner;
 
 class SearchController extends Controller
 {
+    use FiltersListings;
+
     public function home()
     {
         return inertia('Home', [
-            'kin' => Kin::with(['gaian', 'colourist', 'gender', 'species'])->latest()->latest('id')->limit(12)->get(),
-            'familiars' => Familiar::with(['gaian', 'colourist', 'species', 'kin'])->latest()->latest('id')->limit(20)->get(),
-            'owners' => Gaian::withCount('kin', 'familiar')->latest('id')->limit(4)->get(),
+            'kin' => Kin::with(['owner', 'colourist', 'gender', 'species'])->latest()->latest('id')->limit(12)->get(),
+            'familiars' => Familiar::with(['owner', 'colourist', 'species', 'kin'])->latest()->latest('id')->limit(20)->get(),
+            'owners' => Owner::withCount('kin', 'familiar')->latest('id')->limit(4)->get(),
         ]);
     }
 
     public function kin()
     {
         return inertia('KinList', [
-            'kin' => QueryBuilder::for(Kin::class)
-                ->with(['gaian', 'colourist', 'gender', 'species'])
-                ->join('gaians as colourist', 'kin.colourist_id', '=', 'colourist.id')
-                ->join('genders as gender', 'kin.gender_id', '=', 'gender.id')
-                ->join('gaians as owner', 'kin.owner_id', '=', 'owner.id')
-                ->join('kin_species as species', 'kin.species_id', '=', 'species.id')
-                ->select('kin.*', 'species.name as species_name')
-                ->allowedFilters('name', 'colourist.name', 'owner.name')
-                ->allowedSorts('kin.name', 'kin.birthdate', 'colourist.name', 'gender.name', 'owner.name', 'species.name')
-                ->paginate(20)
-                ->withQueryString(),
+            'kin' => $this->filteredKin(Kin::query())->paginate(20)->withQueryString(),
+            'options' => $this->kinOptions(Kin::query()),
         ]);
     }
 
     public function familiars()
     {
         return inertia('FamiliarList', [
-            'familiars' => QueryBuilder::for(Familiar::class)
-                ->with(['gaian', 'colourist', 'species', 'kin'])
-                ->allowedFilters('name')
-                ->paginate(20)
-                ->withQueryString(),
+            'familiars' => $this->filteredFamiliars(Familiar::query())->paginate(20)->withQueryString(),
+            'options' => $this->familiarOptions(Familiar::query()),
         ]);
     }
 
     public function owners()
     {
         return inertia('OwnerList', [
-            'owners' => QueryBuilder::for(Gaian::class)
+            'owners' => QueryBuilder::for(Owner::class)
                 ->allowedIncludes('kin', 'familiar')
                 ->withCount('kin', 'familiar')
                 ->allowedFilters('name')
@@ -79,17 +69,17 @@ class SearchController extends Controller
             )
             ->orderBy('name');
 
-        $kin = Kin::with(['gaian', 'colourist', 'gender', 'species'])
+        $kin = Kin::with(['owner', 'colourist', 'gender', 'species'])
             ->tap($matchingNames)
             ->paginate(20, ['*'], 'kin_page')
             ->withQueryString();
 
-        $familiars = Familiar::with(['gaian', 'colourist', 'species', 'kin'])
+        $familiars = Familiar::with(['owner', 'colourist', 'species', 'kin'])
             ->tap($matchingNames)
             ->paginate(20, ['*'], 'familiar_page')
             ->withQueryString();
 
-        $owners = Gaian::withCount('kin', 'familiar')
+        $owners = Owner::withCount('kin', 'familiar')
             ->tap($matchingNames)
             ->paginate(15, ['*'], 'owner_page')
             ->withQueryString();

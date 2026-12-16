@@ -14,6 +14,8 @@
   --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
   --color-matope-green: rgba(45, 59, 49, 1);
+  --color-matope-lightgreen: #4d6354;
+  --color-matope-palegreen: #e4ebe3;
   --color-matope-tan: #cbba86;
   --color-matope-lighttan: rgba(225, 218, 196, 1);
   --color-matope-darktan: #6a5742;

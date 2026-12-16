@@ -4,7 +4,7 @@
         <section v-for="section in sections" :key="section.title" class="py-6">
             <div class="flex items-center justify-between gap-4 pb-3 border-b border-matope-lightbrownalt">
                 <h2 class="text-2xl font-bold text-matope-darkbrown">{{ section.title }}</h2>
-                <Link :href="section.href" class="shrink-0 inline-flex items-center rounded-full bg-matope-darktan px-5 py-2 text-sm font-semibold text-matope-lighttan shadow-sm hover:bg-matope-darkertan transition-colors">{{ section.linkText }} →</Link>
+                <Link :href="section.href" class="shrink-0 inline-flex items-center rounded-md bg-matope-green px-5 py-2 text-sm font-semibold text-matope-lighttan shadow-sm hover:bg-matope-green/85 hover:text-white transition-colors">{{ section.linkText }} →</Link>
             </div>
 
             <div :class="section.gridClass" class="pt-6">

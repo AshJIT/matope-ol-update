@@ -10,7 +10,7 @@
 
         <template #details>
             <profile-detail label="Owner">
-                <Link v-if="kin.gaian" :href="'/owner/' + kin.gaian.slug" class="text-matope-darktan underline decoration-matope-tan decoration-2 underline-offset-4 hover:text-matope-darkertan hover:decoration-matope-darktan">{{ kin.gaian.name }}</Link>
+                <Link v-if="kin.owner" :href="'/owner/' + kin.owner.slug" class="text-matope-darktan underline decoration-matope-tan decoration-2 underline-offset-4 hover:text-matope-darkertan hover:decoration-matope-darktan">{{ kin.owner.name }}</Link>
                 <span v-else class="font-normal italic text-matope-brown">Unknown</span>
             </profile-detail>
             <profile-detail label="Born">{{ kin.birthdate ? displayBirthdate(kin.birthdate) : "Unknown" }}</profile-detail>

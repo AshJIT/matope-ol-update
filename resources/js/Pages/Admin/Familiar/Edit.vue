@@ -223,7 +223,7 @@ export default {
             this.$inertia.reload({
                 only: ['familiar_species', 'owners', 'kin', 'colorist'],
                 data: {
-                    owner: this.familiar.gaian.name,
+                    owner: this.familiar.owner.name,
                     kin: this.familiar.kin.name ? this.familiar.kin.name : null,
                     colorist: this.familiar.colorist ? this.familiar.colorist : null,
                     familiar_species: this.familiar.species ? this.familiar.species.name : null,
@@ -235,7 +235,7 @@ export default {
             this.form.current_image_url = this.familiar.current_image_url;
             this.form.cert_url = this.familiar.cert_url;
             this.form.kin = this.familiar.kin;
-            this.form.owner = this.familiar.gaian;
+            this.form.owner = this.familiar.owner;
             this.form.colorist = this.familiar.colourist;
         }
     },

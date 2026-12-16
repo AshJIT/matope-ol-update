@@ -11,13 +11,13 @@ use App\Models\Kin;
 use App\Models\Familiar;
 use App\Models\Gender;
 use App\Models\FamiliarSpecies;
-use App\Models\Gaian;
+use App\Models\Owner;
 
 class FamiliarController extends Controller
 {
     public function show($slug)
     {
-        $familiar = Familiar::where('slug', $slug)->with(['gaian', 'kin', 'colourist', 'species'])->firstOrFail();
+        $familiar = Familiar::where('slug', $slug)->with(['owner', 'kin', 'colourist', 'species'])->firstOrFail();
 
         return inertia('Familiar', [
             'familiar' => $familiar,
@@ -30,13 +30,13 @@ class FamiliarController extends Controller
             'familiar_species' => fn () => FamiliarSpecies::when($request->familiar_species, function($query, $familiar_species) {
                 $query->where('name', 'LIKE', $familiar_species . '%');
             })->orderBy('name', 'asc')->simplePaginate(),
-            'owners' => fn () => Gaian::when($request->owner, function($query, $owner) {
+            'owners' => fn () => Owner::when($request->owner, function($query, $owner) {
                 $query->where('name', 'LIKE', $owner . '%');
             })->orderBy('name', 'asc')->simplePaginate(),
             'kin' => fn () => Kin::when($request->kin, function($query, $kin) {
                 $query->where('name', 'LIKE', $kin . '%');
             })->orderBy('name', 'asc')->simplePaginate(),
-            'colorist' => fn () => Gaian::where('is_colourist', 1)->when($request->colorist, function($query, $colorist) {
+            'colorist' => fn () => Owner::where('is_colourist', 1)->when($request->colorist, function($query, $colorist) {
                 $query->where('name', 'LIKE', $colorist . '%');
             })->orderBy('name', 'asc')->simplePaginate(),
         ]);
@@ -45,17 +45,17 @@ class FamiliarController extends Controller
     public function edit(Request $request, $id) 
     {
         return inertia('Admin/Familiar/Edit', [
-            'familiar' => fn () => Familiar::where('id', $id)->with(['gaian', 'kin', 'colourist', 'species'])->first(),
+            'familiar' => fn () => Familiar::where('id', $id)->with(['owner', 'kin', 'colourist', 'species'])->first(),
             'familiar_species' => fn () => FamiliarSpecies::when($request->familiar_species, function($query, $familiar_species) {
                 $query->where('name', 'LIKE', $familiar_species . '%');
             })->orderBy('name', 'asc')->simplePaginate(),
-            'owners' => fn () => Gaian::when($request->owner, function($query, $owner) {
+            'owners' => fn () => Owner::when($request->owner, function($query, $owner) {
                 $query->where('name', 'LIKE', $owner . '%');
             })->orderBy('name', 'asc')->simplePaginate(),
             'kin' => fn () => Kin::when($request->kin, function($query, $kin) {
                 $query->where('name', 'LIKE', $kin . '%');
             })->orderBy('name', 'asc')->simplePaginate(),
-            'colorist' => fn () => Gaian::where('is_colourist', 1)->when($request->colorist, function($query, $colorist) {
+            'colorist' => fn () => Owner::where('is_colourist', 1)->when($request->colorist, function($query, $colorist) {
                 $query->where('name', 'LIKE', $colorist . '%');
             })->orderBy('name', 'asc')->simplePaginate(),
         ]);

@@ -12,22 +12,22 @@ use Illuminate\Support\Facades\DB;
 use App\Models\Kin;
 use App\Models\Gender;
 use App\Models\KinSpecies;
-use App\Models\Gaian;
+use App\Models\Owner;
 use App\Models\Familiar;
 
 class KinController extends Controller
 {
     public function show($slug)
     {
-        $kin = Kin::where('slug', $slug)->with(['gaian', 'colourist', 'gender', 'mother', 'father', 'species'])->firstOrFail();
+        $kin = Kin::where('slug', $slug)->with(['owner', 'colourist', 'gender', 'mother', 'father', 'species'])->firstOrFail();
 
         return inertia('Kin', [
             'kin' => $kin,
-            'children' => Kin::with(['gaian', 'colourist', 'gender', 'mother', 'father'])
+            'children' => Kin::with(['owner', 'colourist', 'gender', 'mother', 'father'])
                 ->where(fn ($query) => $query->where('father_id', $kin->id)->orWhere('mother_id', $kin->id))
                 ->orderBy('birthdate')
                 ->get(),
-            'familiars' => Familiar::with(['gaian', 'colourist', 'species', 'kin'])->where('kin_id', $kin->id)->get()
+            'familiars' => Familiar::with(['owner', 'colourist', 'species', 'kin'])->where('kin_id', $kin->id)->get()
         ]);
     }
 
@@ -42,17 +42,17 @@ class KinController extends Controller
             'fathers' => fn () => Kin::when($request->dad, function ($query, $dad) {
                 $query->where('name', 'LIKE', $dad . '%');
             })->orderBy('name', 'asc')->simplePaginate(),
-            'owners' => fn () => Gaian::when($request->owner, function ($query, $owner) {
+            'owners' => fn () => Owner::when($request->owner, function ($query, $owner) {
                 $query->where('name', 'LIKE', $owner . '%');
             })->orderBy('name', 'asc')->simplePaginate(),
-            'colorist' => fn () => Gaian::where('is_colourist', 1)->orderBy('name', 'asc')->get()
+            'colorist' => fn () => Owner::where('is_colourist', 1)->orderBy('name', 'asc')->get()
         ]);
     }
 
     public function edit(Request $request, $id)
     {
         return inertia('Admin/Kin/Edit', [
-            'kin' => fn () => Kin::where('id', $id)->with(['gender', 'gaian', 'colourist', 'species', 'mother', 'father'])->first(),
+            'kin' => fn () => Kin::where('id', $id)->with(['gender', 'owner', 'colourist', 'species', 'mother', 'father'])->first(),
             'gender' => fn () => Gender::all(),
             'species' => fn () => KinSpecies::all(),
             'mothers' => fn () => Kin::when($request->mom, function ($query, $mom) {
@@ -61,10 +61,10 @@ class KinController extends Controller
             'fathers' => fn () => Kin::when($request->dad, function ($query, $dad) {
                 $query->where('name', 'LIKE', $dad . '%');
             })->orderBy('name', 'asc')->simplePaginate(),
-            'owners' => fn () => Gaian::when($request->owner, function ($query, $owner) {
+            'owners' => fn () => Owner::when($request->owner, function ($query, $owner) {
                 $query->where('name', 'LIKE', $owner . '%');
             })->orderBy('name', 'asc')->simplePaginate(),
-            'colorist' => fn () => Gaian::where('is_colourist', 1)->orderBy('name', 'asc')->get()
+            'colorist' => fn () => Owner::where('is_colourist', 1)->orderBy('name', 'asc')->get()
         ]);
     }
 

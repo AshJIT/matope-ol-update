@@ -237,7 +237,7 @@ export default {
             this.$inertia.reload({
                 only: ['owners', 'mothers', 'fathers'],
                 data: {
-                    owner: this.kin.gaian.name,
+                    owner: this.kin.owner.name,
                     mom: this.kin.mother ? this.kin.mother.name : null,
                     dad: this.kin.father ? this.kin.father.name : null
                 }
@@ -250,7 +250,7 @@ export default {
             this.form.birthdate = this.kin.birthdate;
             this.form.mother = this.kin.mother ? this.kin.mother : null;
             this.form.father = this.kin.father ? this.kin.father : null;
-            this.form.owner = this.kin.gaian;
+            this.form.owner = this.kin.owner;
             this.form.colorist = this.kin.colourist;
         }
     },

@@ -16,8 +16,8 @@ use Inertia\Inertia;
 */
 
 Route::get('/kin/view/{slug}', 'App\Http\Controllers\KinController@show');
-Route::get('/owner/{slug}', 'App\Http\Controllers\OwnerController@index');
-Route::get('/colorist/{slug}', 'App\Http\Controllers\ColoristController@index');
+Route::get('/owner/{slug}/{type?}', 'App\Http\Controllers\OwnerController@index')->whereIn('type', ['kin', 'familiars']);
+Route::get('/colorist/{slug}/{type?}', 'App\Http\Controllers\ColoristController@index')->whereIn('type', ['kin', 'familiars']);
 Route::get('/familiars', 'App\Http\Controllers\SearchController@familiars');
 Route::get('/owners', 'App\Http\Controllers\SearchController@owners');
 Route::get('/search', 'App\Http\Controllers\SearchController@search');
