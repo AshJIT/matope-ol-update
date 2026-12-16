@@ -26,6 +26,7 @@ class KinController extends Controller
             'children' => Kin::with(['owner', 'colourist', 'gender', 'mother', 'father'])
                 ->where(fn ($query) => $query->where('father_id', $kin->id)->orWhere('mother_id', $kin->id))
                 ->orderBy('birthdate')
+                ->orderBy('id')
                 ->get(),
             'familiars' => Familiar::with(['owner', 'colourist', 'species', 'kin'])->where('kin_id', $kin->id)->get()
         ]);

@@ -11,7 +11,11 @@
             <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
                 <dt class="text-matope-brown">Owner</dt>
                 <dd>
-                    <Link v-if="familiar.owner" :href="'/owner/' + familiar.owner.slug" class="relative z-10 text-matope-darktan hover:text-matope-darkertan">{{ familiar.kin ? familiar.kin.name + " (" + familiar.owner.name + ")" : familiar.owner.name }}</Link>
+                    <template v-if="familiar.kin">
+                        <Link :href="'/kin/view/' + familiar.kin.slug" class="relative z-10 text-matope-darktan hover:text-matope-darkertan">{{ familiar.kin.name }}</Link>
+                        <template v-if="familiar.owner"> (<Link :href="'/owner/' + familiar.owner.slug" class="relative z-10 text-matope-darktan hover:text-matope-darkertan">{{ familiar.owner.name }}</Link>)</template>
+                    </template>
+                    <Link v-else-if="familiar.owner" :href="'/owner/' + familiar.owner.slug" class="relative z-10 text-matope-darktan hover:text-matope-darkertan">{{ familiar.owner.name }}</Link>
                     <span v-else class="text-gray-500">Unknown</span>
                 </dd>
                 <dt class="text-matope-brown">Colorist</dt>

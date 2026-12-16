@@ -20,7 +20,7 @@
                     <span v-else class="text-gray-500">Unknown</span>
                 </dd>
                 <dt class="text-matope-brown">Born</dt>
-                <dd class="text-gray-700">{{ kin.birthdate ? displayBirthdate(kin.birthdate) : 'Unknown' }}</dd>
+                <dd class="text-gray-700">{{ displayBirthdate(kin.birthdate) }}</dd>
             </dl>
         </div>
     </div>

@@ -24,7 +24,7 @@ trait FiltersListings
                 AllowedFilter::exact('gender', 'gender_id'),
             )
             ->allowedSorts('id', 'name', 'birthdate')
-            ->defaultSort('id');
+            ->defaultSort('birthdate', 'id');
     }
 
     protected function filteredFamiliars(Builder $base): QueryBuilder

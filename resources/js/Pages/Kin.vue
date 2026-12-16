@@ -13,7 +13,7 @@
                 <Link v-if="kin.owner" :href="'/owner/' + kin.owner.slug" class="text-matope-darktan underline decoration-matope-tan decoration-2 underline-offset-4 hover:text-matope-darkertan hover:decoration-matope-darktan">{{ kin.owner.name }}</Link>
                 <span v-else class="font-normal italic text-matope-brown">Unknown</span>
             </profile-detail>
-            <profile-detail label="Born">{{ kin.birthdate ? displayBirthdate(kin.birthdate) : "Unknown" }}</profile-detail>
+            <profile-detail label="Born">{{ displayBirthdate(kin.birthdate) }}</profile-detail>
             <profile-detail label="Gender">{{ kin.gender?.name ?? "Unknown" }}</profile-detail>
             <profile-detail label="Species">{{ kin.species?.name ?? "Unknown" }}</profile-detail>
             <profile-detail label="Colorist">
@@ -44,8 +44,12 @@
 
             <div v-for="(litter, birthdate) in litters" :key="birthdate" class="pt-6">
                 <p class="font-semibold text-matope-darkbrown">
-                    {{ litter[0].mother?.name ?? "Unknown" }} <span class="px-1 text-matope-brown">×</span> {{ litter[0].father?.name ?? "Unknown" }}
-                    <span v-if="litter[0].birthdate" class="font-normal text-matope-brown">· Born {{ displayBirthdate(litter[0].birthdate) }}</span>
+                    <Link v-if="litter[0].mother" :href="'/kin/view/' + litter[0].mother.slug" class="text-matope-darktan underline decoration-matope-tan decoration-2 underline-offset-4 hover:text-matope-darkertan hover:decoration-matope-darktan">{{ litter[0].mother.name }}</Link>
+                    <span v-else>Unknown</span>
+                    <span class="px-1 text-matope-brown">×</span>
+                    <Link v-if="litter[0].father" :href="'/kin/view/' + litter[0].father.slug" class="text-matope-darktan underline decoration-matope-tan decoration-2 underline-offset-4 hover:text-matope-darkertan hover:decoration-matope-darktan">{{ litter[0].father.name }}</Link>
+                    <span v-else>Unknown</span>
+                    <span class="font-normal text-matope-brown">· Born {{ displayBirthdate(litter[0].birthdate) }}</span>
                 </p>
                 <div class="card-grid pt-4">
                     <kin-card v-for="child in litter" :key="child.id" :kin="child" :showImages="true"></kin-card>
@@ -86,7 +90,7 @@
                 return this.kin.current_image_url.replace('_uncert.png', '.gif');
             },
             litters: function() {
-                return Object.groupBy(this.children, child => child.birthdate ?? "unknown");
+                return Object.groupBy(this.children, child => child.birthdate);
             },
         },
     }
