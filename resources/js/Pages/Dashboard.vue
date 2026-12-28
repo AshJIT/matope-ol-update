@@ -9,7 +9,7 @@
 
         <div class="py-12">
             <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-xl sm:rounded-lg p-5 pb-64">
+                <div class="bg-matope-lighttan dark:bg-swamp-panel overflow-hidden shadow-xl sm:rounded-lg p-5 pb-64 text-matope-darkbrown dark:text-swamp-text">
                     Welcome {{ $page.props.auth.user.name }}!
                 </div>
             </div>

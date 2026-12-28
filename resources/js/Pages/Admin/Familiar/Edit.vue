@@ -9,7 +9,7 @@
 
         <div class="py-12">
             <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-xl sm:rounded-lg">
+                <div class="bg-matope-lighttan dark:bg-swamp-panel overflow-hidden shadow-xl sm:rounded-lg">
                     <div class="max-w-7xl mx-auto py-10 sm:px-6 lg:px-8">
                         <jet-form-section @submitted="storeFamiliar">
                             <template #title>
@@ -18,7 +18,7 @@
 
                             <template #description>
                                 <span class="block mb-5">Change existing familiar's data.</span>
-                                <Link :href="'/familiar/view/' + familiar.slug" class="my-5 text-blue-400 hover:text-blue-700" v-if="familiar.current_image_url">
+                                <Link :href="'/familiar/view/' + familiar.slug" class="my-5 text-matope-darktan dark:text-swamp-link hover:text-matope-darkertan dark:hover:text-swamp-link-hover" v-if="familiar.current_image_url">
                                     <img :src="familiar.current_image_url" alt="kin">
                                     <span class="my-5 block">Visit Kindex Entry</span>
                                 </Link>

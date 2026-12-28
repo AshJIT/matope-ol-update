@@ -34,14 +34,14 @@
                         <jet-checkbox name="terms" id="terms" v-model:checked="form.terms" />
 
                         <div class="ml-2">
-                            I agree to the <a target="_blank" :href="route('terms.show')" class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100">Terms of Service</a> and <a target="_blank" :href="route('policy.show')" class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100">Privacy Policy</a>
+                            I agree to the <a target="_blank" :href="route('terms.show')" class="underline text-sm text-matope-brown dark:text-swamp-muted hover:text-matope-darkertan dark:hover:text-swamp-text">Terms of Service</a> and <a target="_blank" :href="route('policy.show')" class="underline text-sm text-matope-brown dark:text-swamp-muted hover:text-matope-darkertan dark:hover:text-swamp-text">Privacy Policy</a>
                         </div>
                     </div>
                 </jet-label>
             </div>
 
             <div class="flex items-center justify-end mt-4">
-                <Link :href="route('login')" class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100">
+                <Link :href="route('login')" class="underline text-sm text-matope-brown dark:text-swamp-muted hover:text-matope-darkertan dark:hover:text-swamp-text">
                     Already registered?
                 </Link>
 

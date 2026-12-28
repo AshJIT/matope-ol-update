@@ -1,5 +1,5 @@
 <template>
-<nav class="flex items-center flex-wrap md:justify-between bg-matope-green p-6">
+<nav class="flex items-center flex-wrap md:justify-between bg-matope-green dark:bg-swamp-nav p-6">
   <div class="flex flex-wrap lg:flex-no-wrap items-center justify-center md:justify-between text-white mr-6">
     <Link href="/">
         <img src="/images/site_logo.png" alt="Matope home of the kimeti">
@@ -13,17 +13,19 @@
     <Link v-for="section in sections" :key="section.href" :href="section.href" :aria-current="isActive(section) ? 'page' : null" :class="isActive(section) ? 'border-matope-tan text-white' : 'border-transparent text-matope-lighttan hover:text-white hover:border-matope-lighttan/50'" class="border-b-2 pb-1 text-lg font-semibold transition-colors">{{ section.title }}</Link>
   </div>
 
-  <div class="w-full lg:w-1/3 md:pt-3 lg:pt-0">
+  <div class="flex w-full items-center gap-3 lg:w-1/3 md:pt-3 lg:pt-0">
     <search @input="search"></search>
+    <theme-toggle></theme-toggle>
   </div>
 </nav>
 </template>
 
 <script>
   import Search from '@/Components/Search';
+  import ThemeToggle from '@/Components/ThemeToggle';
 
   export default {
-    components: { Search },
+    components: { Search, ThemeToggle },
     data: function() {
       return {
         sections: [

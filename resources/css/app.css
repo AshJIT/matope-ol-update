@@ -7,7 +7,6 @@
 @source '../../storage/framework/views/*.php';
 @source '../views';
 
-/* Dark mode is opt-in via a .dark class (set by AppLayout for the admin area) */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
@@ -24,6 +23,30 @@
   --color-matope-lightbrown: rgba(210, 199, 176, 1);
   --color-matope-lightbrownalt: #bfaea5;
   --color-matope-darkbrown: #423c39;
+
+  --color-swamp-page-top: #1c160f;   /* from-matope-darktan */
+  --color-swamp-page: #11130f;       /* to-matope-tan + body bg-gray-100 */
+  --color-swamp-nav: #22362a;        /* nav bg-matope-green */
+  --color-swamp-panel: #23261f;      /* bg-matope-lighttan */
+  --color-swamp-card: #31362c;       /* cards bg-white */
+  --color-swamp-art: #5a5447;        /* bg-matope-lightbrown/60 */
+  --color-swamp-bar: #456150;        /* bg-matope-lightgreen */
+  --color-swamp-info: #2f3b32;       /* bg-matope-palegreen */
+  --color-swamp-line: #545044;       /* border-matope-lightbrownalt */
+  --color-swamp-line-hover: #837b68;
+  --color-swamp-text: #ece4d1;       /* text-matope-darkbrown */
+  --color-swamp-text-soft: #d3cab7;  /* text-gray-700 */
+  --color-swamp-muted: #bbae9d;      /* text-matope-brown */
+  --color-swamp-faint: #b0a89c;      /* text-gray-500 */
+  --color-swamp-link: #d9bf86;       /* text-matope-darktan */
+  --color-swamp-link-hover: #f1dfb3; /* hover:text-matope-darkertan */
+  --color-swamp-btn: #3f5b49;        /* buttons bg-matope-green */
+  --color-swamp-btn-hover: #4b6c57;
+  --color-swamp-chip: #3b382f;       /* tabs + pager bg-matope-lightbrown */
+  --color-swamp-chip-hover: #4d493d; /* hover:bg-matope-tan */
+  --color-swamp-field: #141611;      /* inputs/selects */
+  --color-swamp-switch-off: #686253; /* toggle bg-matope-lightbrownalt */
+  --color-swamp-knob: #ece5d3;       /* toggle after:bg-white */
 }
 
 /*
@@ -35,6 +58,10 @@
   color utility to any element that depends on these defaults.
 */
 @layer base {
+  .dark {
+    color-scheme: dark;
+  }
+
   *,
   ::after,
   ::before,

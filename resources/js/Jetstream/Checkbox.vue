@@ -1,6 +1,6 @@
 <template>
     <input type="checkbox" :value="value" v-model="proxyChecked"
-           class="rounded-sm border-gray-300 dark:border-gray-600 text-indigo-600 shadow-xs focus:border-indigo-300 focus:ring-3 focus:ring-indigo-200/50">
+           class="rounded-sm border-matope-lightbrownalt dark:border-swamp-line dark:not-checked:bg-swamp-field text-matope-darktan dark:text-swamp-btn-hover shadow-xs focus:border-matope-darktan dark:focus:border-swamp-link focus:ring-3 focus:ring-matope-darktan/30 dark:focus:ring-swamp-link/30">
 </template>
 
 <script>

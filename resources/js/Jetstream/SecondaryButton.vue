@@ -1,5 +1,5 @@
 <template>
-    <button :type="type" class="inline-flex items-center px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-md font-semibold text-xs text-gray-700 dark:text-gray-300 uppercase tracking-widest shadow-xs hover:text-gray-500 dark:hover:text-gray-400 focus:outline-hidden focus:border-blue-300 focus:shadow-outline-blue active:text-gray-800 dark:active:text-gray-200 active:bg-gray-50 dark:active:bg-gray-900 disabled:opacity-25 transition">
+    <button :type="type" class="inline-flex items-center px-4 py-2 bg-white dark:bg-swamp-card border border-matope-lightbrownalt dark:border-swamp-line rounded-md font-semibold text-xs text-matope-darkbrown dark:text-swamp-text-soft uppercase tracking-widest shadow-xs hover:text-matope-darkertan dark:hover:text-swamp-text focus:outline-hidden focus:border-matope-darktan dark:focus:border-swamp-link focus:shadow-outline-blue active:text-matope-darkbrown dark:active:text-swamp-text active:bg-matope-lightbrown dark:active:bg-swamp-chip disabled:opacity-25 transition">
         <slot></slot>
     </button>
 </template>

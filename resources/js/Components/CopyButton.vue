@@ -1,5 +1,5 @@
 <template>
-    <button type="button" @click="copy" class="inline-flex items-center rounded-md border border-matope-green bg-matope-green px-4 py-1.5 text-sm font-semibold text-matope-lighttan hover:bg-matope-green/85 hover:text-white transition-colors">
+    <button type="button" @click="copy" class="inline-flex items-center rounded-md border border-matope-green dark:border-swamp-btn bg-matope-green dark:bg-swamp-btn px-4 py-1.5 text-sm font-semibold text-matope-lighttan hover:bg-matope-green/85 dark:hover:bg-swamp-btn-hover hover:text-white transition-colors">
         {{ copied ? "Copied!" : label }}
     </button>
 </template>

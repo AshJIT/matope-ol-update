@@ -1,5 +1,5 @@
 <template>
-    <input class="border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 focus:border-indigo-300 focus:ring-3 focus:ring-indigo-200/50 rounded-md shadow-xs" :value="modelValue" @input="$emit('update:modelValue', $event.target.value)" ref="input">
+    <input class="text-matope-darkbrown border-matope-lightbrownalt dark:border-swamp-line dark:bg-swamp-field dark:text-swamp-text focus:border-matope-darktan dark:focus:border-swamp-link focus:ring-3 focus:ring-matope-darktan/30 dark:focus:ring-swamp-link/30 rounded-md shadow-xs" :value="modelValue" @input="$emit('update:modelValue', $event.target.value)" ref="input">
 </template>
 
 <script>

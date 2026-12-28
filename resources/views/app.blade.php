@@ -8,6 +8,15 @@
         <title inertia>Matope Kindex</title>
         <link rel="icon" href="/favicon.ico">
 
+        <script>
+            (() => {
+                let theme = null;
+                try { theme = localStorage.getItem('theme'); } catch {}
+                const dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.classList.toggle('dark', dark);
+            })();
+        </script>
+
         <!-- Fonts -->
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
 
@@ -16,7 +25,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @inertiaHead
     </head>
-    <body class="font-sans antialiased bg-gray-100">
+    <body class="font-sans antialiased bg-gray-100 dark:bg-swamp-page dark:text-swamp-text">
         @inertia
     </body>
 </html>

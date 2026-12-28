@@ -1,14 +1,14 @@
 <template>
     <div>
-        <button type="submit" class="block w-full px-4 py-2 text-sm leading-5 text-gray-700 dark:text-gray-300 text-left hover:bg-gray-100 dark:hover:bg-gray-900 focus:outline-hidden focus:bg-gray-100 dark:focus:bg-gray-900 transition" v-if="as == 'button'">
+        <button type="submit" class="block w-full px-4 py-2 text-sm leading-5 text-matope-darkbrown dark:text-swamp-text-soft text-left hover:bg-matope-lighttan dark:hover:bg-swamp-chip-hover focus:outline-hidden focus:bg-matope-lighttan dark:focus:bg-swamp-chip-hover transition" v-if="as == 'button'">
             <slot></slot>
         </button>
         
-        <a :href="href" class="block px-4 py-2 text-sm leading-5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900 focus:outline-hidden focus:bg-gray-100 dark:focus:bg-gray-900 transition" v-else-if="as =='a'">
+        <a :href="href" class="block px-4 py-2 text-sm leading-5 text-matope-darkbrown dark:text-swamp-text-soft hover:bg-matope-lighttan dark:hover:bg-swamp-chip-hover focus:outline-hidden focus:bg-matope-lighttan dark:focus:bg-swamp-chip-hover transition" v-else-if="as =='a'">
             <slot></slot>
         </a>
 
-        <Link :href="href" class="block px-4 py-2 text-sm leading-5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900 focus:outline-hidden focus:bg-gray-100 dark:focus:bg-gray-900 transition" v-else>
+        <Link :href="href" class="block px-4 py-2 text-sm leading-5 text-matope-darkbrown dark:text-swamp-text-soft hover:bg-matope-lighttan dark:hover:bg-swamp-chip-hover focus:outline-hidden focus:bg-matope-lighttan dark:focus:bg-swamp-chip-hover transition" v-else>
             <slot></slot>
         </Link>
     </div>

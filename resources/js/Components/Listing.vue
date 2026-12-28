@@ -1,12 +1,12 @@
 <template>
     <layout>
         <div class="flex flex-wrap items-center justify-between gap-4 pt-6">
-            <h1 class="text-3xl font-bold text-matope-darkbrown">{{ title }}</h1>
+            <h1 class="text-3xl font-bold text-matope-darkbrown dark:text-swamp-text">{{ title }}</h1>
             <toggle-switch v-if="imageToggle" v-model="showImages" label="Show images"></toggle-switch>
         </div>
 
-        <nav v-if="tabs.length" class="flex flex-wrap gap-2 pt-6 text-sm font-semibold border-b-4 border-matope-darktan">
-            <Link v-for="tab in tabs" :key="tab.href" :href="tab.href" :aria-current="tab.active ? 'page' : null" :class="tab.active ? 'bg-matope-darktan text-matope-lighttan' : 'bg-matope-lightbrown text-matope-brown hover:text-matope-darkbrown'" class="rounded-t-lg px-5 py-3 transition-colors">
+        <nav v-if="tabs.length" class="flex flex-wrap gap-2 pt-6 text-sm font-semibold border-b-4 border-matope-darktan dark:border-swamp-btn">
+            <Link v-for="tab in tabs" :key="tab.href" :href="tab.href" :aria-current="tab.active ? 'page' : null" :class="tab.active ? 'bg-matope-darktan dark:bg-swamp-btn text-matope-lighttan' : 'bg-matope-lightbrown dark:bg-swamp-chip text-matope-brown dark:text-swamp-muted hover:text-matope-darkbrown dark:hover:text-swamp-text'" class="rounded-t-lg px-5 py-3 transition-colors">
                 {{ tab.label }} <span class="font-normal opacity-80">({{ tab.count }})</span>
             </Link>
         </nav>
@@ -17,7 +17,7 @@
             <paginator :paginator="paginator"></paginator>
         </div>
 
-        <p v-if="paginator.data.length === 0" class="py-6 text-matope-brown">{{ emptyMessage }}</p>
+        <p v-if="paginator.data.length === 0" class="py-6 text-matope-brown dark:text-swamp-muted">{{ emptyMessage }}</p>
         <div v-else :class="gridClass" class="card-grid">
             <slot :showImages="showImages"></slot>
         </div>

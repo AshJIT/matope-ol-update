@@ -9,7 +9,7 @@
 
         <div class="py-12">
             <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-xl sm:rounded-lg">
+                <div class="bg-matope-lighttan dark:bg-swamp-panel overflow-hidden shadow-xl sm:rounded-lg">
                     <div class="max-w-7xl mx-auto py-10 sm:px-6 lg:px-8">
                         <jet-form-section @submitted="breeding ? submitBreeding() : submitKin()">
                             <template #title>
@@ -24,8 +24,8 @@
                                 <div class="col-span-6 sm:col-span-4">
                                     <label for="breeding" class="inline-flex items-center gap-3 cursor-pointer">
                                         <input id="breeding" type="checkbox" v-model="breeding" class="sr-only peer">
-                                        <span class="relative w-11 h-6 rounded-full bg-gray-300 dark:bg-gray-600 peer-checked:bg-indigo-600 peer-focus-visible:ring-3 peer-focus-visible:ring-indigo-200/50 after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5"></span>
-                                        <span class="font-medium text-sm text-gray-700 dark:text-gray-300">Breeding</span>
+                                        <span class="relative w-11 h-6 rounded-full bg-matope-lightbrownalt dark:bg-swamp-switch-off peer-checked:bg-matope-darktan dark:peer-checked:bg-swamp-btn-hover peer-focus-visible:ring-3 peer-focus-visible:ring-matope-darktan/30 dark:peer-focus-visible:ring-swamp-link/30 after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white dark:after:bg-swamp-knob after:transition-transform peer-checked:after:translate-x-5"></span>
+                                        <span class="font-medium text-sm text-matope-darkbrown dark:text-swamp-text-soft">Breeding</span>
                                     </label>
                                 </div>
 
@@ -48,10 +48,10 @@
                                     <jet-input-error :message="breedingForm.errors.colourist_id" class="mt-2" />
                                 </div>
 
-                                <div v-for="(entry, index) in breedingForm.entries" :key="entry.key" class="col-span-6 grid grid-cols-6 gap-6 rounded-md border border-gray-200 dark:border-gray-700 p-4">
+                                <div v-for="(entry, index) in breedingForm.entries" :key="entry.key" class="col-span-6 grid grid-cols-6 gap-6 rounded-md border border-matope-lightbrownalt dark:border-swamp-line p-4">
                                     <div class="col-span-6 flex items-center justify-between">
-                                        <h3 class="font-medium text-gray-900 dark:text-gray-100">Kin {{ index + 1 }}</h3>
-                                        <button type="button" v-if="breedingForm.entries.length > 1" @click="breedingForm.entries.splice(index, 1)" class="text-sm text-red-600 hover:text-red-800 dark:text-red-400">
+                                        <h3 class="font-medium text-matope-darkbrown dark:text-swamp-text">Kin {{ index + 1 }}</h3>
+                                        <button type="button" v-if="breedingForm.entries.length > 1" @click="breedingForm.entries.splice(index, 1)" class="text-sm text-red-600 dark:text-red-400 hover:text-red-800 dark:text-red-400">
                                             Remove
                                         </button>
                                     </div>
@@ -94,7 +94,7 @@
                                 </div>
 
                                 <div class="col-span-6">
-                                    <button type="button" @click="addEntry" class="inline-flex items-center px-4 py-2 rounded-md border border-gray-300 dark:border-gray-600 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700">
+                                    <button type="button" @click="addEntry" class="inline-flex items-center px-4 py-2 rounded-md border border-matope-lightbrownalt dark:border-swamp-line text-sm font-medium text-matope-darkbrown dark:text-swamp-text hover:bg-matope-lighttan dark:hover:bg-swamp-chip-hover">
                                         + Add another kin
                                     </button>
                                     <jet-input-error :message="breedingForm.errors.entries" class="mt-2" />

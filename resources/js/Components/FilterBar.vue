@@ -1,12 +1,12 @@
 <template>
     <form class="flex flex-wrap items-end justify-end gap-3" @change="apply">
-        <label v-for="field in fields" :key="field.name" class="flex grow flex-col gap-1 text-xs font-semibold uppercase tracking-wider text-matope-brown sm:grow-0">
+        <label v-for="field in fields" :key="field.name" class="flex grow flex-col gap-1 text-xs font-semibold uppercase tracking-wider text-matope-brown dark:text-swamp-muted sm:grow-0">
             {{ field.label }}
-            <select :name="field.name" :value="currentValue(field.name)" class="rounded-md border-matope-lightbrownalt py-1.5 text-sm font-normal normal-case tracking-normal text-matope-darkbrown">
+            <select :name="field.name" :value="currentValue(field.name)" class="dark:bg-swamp-field rounded-md border-matope-lightbrownalt dark:border-swamp-line py-1.5 text-sm font-normal normal-case tracking-normal text-matope-darkbrown dark:text-swamp-text">
                 <option v-for="option in field.options" :key="option.value" :value="option.value">{{ option.label }}</option>
             </select>
         </label>
-        <button v-if="active" type="button" @click="visit([])" class="rounded-md border border-matope-green bg-matope-green px-4 py-1.5 text-sm font-semibold text-matope-lighttan hover:bg-matope-green/85 hover:text-white transition-colors">Clear</button>
+        <button v-if="active" type="button" @click="visit([])" class="rounded-md border border-matope-green dark:border-swamp-btn bg-matope-green dark:bg-swamp-btn px-4 py-1.5 text-sm font-semibold text-matope-lighttan hover:bg-matope-green/85 dark:hover:bg-swamp-btn-hover hover:text-white transition-colors">Clear</button>
     </form>
 </template>
 
